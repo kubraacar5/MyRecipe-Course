@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.env
+.DS_Store
+
+# Kişisel PostgreSQL bağlantı ayarları
+/src/main/resources/application.properties

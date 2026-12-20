@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Yönetim paneli | MyRecipe</title>
+        <link rel="stylesheet" href="/css/app.css">
+        <link rel="stylesheet" href="/css/admin.css">
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="/recipes">MyRecipe</a>
+            <a href="/recipes">← Tarifler</a>
+        </header>
+
+        <main>
+            <div class="page-heading">
+                <h1>Yönetim paneli</h1>
+            </div>
+            <p id="message" role="status"></p>
+
+            <div id="adminData">
+                <p class="recipe-meta">Düzenlemek veya silmek için kategori ya da mutfak adına tıkla.</p>
+                <section
+                    th:replace="~{admin-options :: list('Kategoriler', 'Kategori', '/admin/categories', ${categories})}"></section>
+                <section
+                    th:replace="~{admin-options :: list('Mutfaklar', 'Mutfak', '/admin/cuisines', ${cuisines})}"></section>
+
+                <section class="panel">
+                    <h2>Kullanıcılar</h2>
+                    <div class="row" th:each="account : ${users}">
+                        <div class="actions">
+                            <span th:text="${account.email}"></span>
+                            <span class="tag" th:text="${account.role}"></span>
+                        </div>
+                        <form
+                            class="assign"
+                            th:unless="${account.role.name() == 'ADMIN'}"
+                            th:action="@{/admin/users/{id}/role(id=${account.id})}"
+                            method="post">
+                            <select name="role" required th:aria-label="|${account.email} için yeni rol|">
+                                <option value="">Rol seç</option>
+                                <option th:if="${account.role.name() == 'VIEWER'}" value="USER">USER</option>
+                                <option th:if="${account.role.name() == 'USER'}" value="VIEWER">VIEWER</option>
+                            </select>
+                            <button type="submit">Rol ata</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Tarif yetkileri</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rol</th>
+                                <th>Ekle</th>
+                                <th>Düzenle</th>
+                                <th>Sil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="role : ${roles}">
+                                <th scope="row" th:text="${role}"></th>
+                                <td th:text="${role.canWriteRecipes() ? 'Var' : '—'}"></td>
+                                <td th:text="${role.canWriteRecipes() ? 'Kendi tarifi' : '—'}"></td>
+                                <td th:text="${role.canWriteRecipes() ? 'Kendi tarifi' : '—'}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+
+        <dialog id="itemDialog" aria-labelledby="itemTitle">
+            <form id="itemForm" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="hidden" name="id">
+                <h2 id="itemTitle"></h2>
+                <label>
+                    Ad
+                    <input name="name" maxlength="40" required autofocus>
+                </label>
+                <p class="error" role="alert"></p>
+                <div class="actions">
+                    <button type="button" class="danger" id="deleteItem">Sil</button>
+                    <button type="button" class="secondary" id="cancelItem">Vazgeç</button>
+                    <button type="submit">Kaydet</button>
+                </div>
+            </form>
+        </dialog>
+
+        <script src="/js/jquery.min.js"></script>
+        <script src="/js/admin.js"></script>
+    </body>
+</html>

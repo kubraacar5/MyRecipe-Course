@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Giriş | MyRecipe</title>
+        <link rel="stylesheet" href="/css/app.css">
+    </head>
+
+    <body>
+        <main class="panel auth-panel">
+            <h1>MyRecipe Giriş</h1>
+
+            <p class="status-message" th:if="${param.registered}">Hesabın oluşturuldu, giriş yapabilirsin.</p>
+            <p class="error" th:if="${param.error}">E-posta veya şifre hatalı.</p>
+            <p class="status-message" th:if="${param.logout}">Çıkış yapıldı.</p>
+
+            <form method="post" action="/login">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <label>
+                    E-posta
+                    <input type="email" name="username" required autocomplete="username">
+                </label>
+
+                <label>
+                    Şifre
+                    <input type="password" name="password" required autocomplete="current-password">
+                </label>
+
+                <button type="submit">Giriş yap</button>
+            </form>
+
+            <p>Hesabın yok mu? <a href="/register">Kayıt ol</a></p>
+        </main>
+    </body>
+</html>

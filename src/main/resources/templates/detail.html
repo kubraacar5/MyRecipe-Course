@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="${recipe.title} + ' | MyRecipe'"></title>
+        <link rel="stylesheet" href="/css/app.css">
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a href="/recipes">← Tarifler</a>
+            <a href="/recipes/mine">Tariflerim</a>
+            <a href="/recipes/favorites">Favorilerim</a>
+        </header>
+
+        <main>
+            <input type="hidden" id="csrfToken" th:value="${_csrf.token}">
+            <input type="hidden" id="csrfHeader" th:value="${_csrf.headerName}">
+            <button th:replace="~{favorite :: button(${recipe}, ${favorite})}"></button>
+            <span class="tag" th:text="${recipe.category.name}"></span>
+            <span class="tag cuisine" th:if="${recipe.cuisine != null}" th:text="${recipe.cuisine.name}"></span>
+            <h1 th:text="${recipe.title}"></h1>
+            <p class="recipe-meta" th:text="|${recipe.prepMinutes} dakika · ${recipe.servings} kişilik|"></p>
+
+            <section class="panel">
+                <h2>Malzemeler</h2>
+                <div class="preline" th:text="${recipe.ingredients}"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Hazırlanışı</h2>
+                <div class="preline" th:text="${recipe.instructions}"></div>
+            </section>
+
+            <div class="actions" th:if="${canManage}">
+                <a class="button secondary" th:href="@{/recipes/{id}/edit(id=${recipe.id})}">Düzenle</a>
+                <button class="danger" id="deleteRecipe" type="button" th:attr="data-id=${recipe.id}">Sil</button>
+            </div>
+        </main>
+
+        <script src="/js/jquery.min.js"></script>
+        <script src="/js/app.js"></script>
+    </body>
+</html>

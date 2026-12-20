@@ -1,0 +1,18 @@
+# PostgreSQL bağlantısı ve Hibernate Tools model üretimi
+hibernate.connection.driver_class=org.postgresql.Driver
+hibernate.connection.url=jdbc:postgresql://localhost:5432/myrecipedb
+hibernate.connection.username=myrecipedb
+hibernate.connection.password=
+hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+hibernate.default_schema=public
+
+# Spring Boot bağlantısı için ortam değişkenleri varsayılanları geçersiz kılabilir
+spring.datasource.url=${DB_URL:${hibernate.connection.url}}
+spring.datasource.username=${DB_USER:${hibernate.connection.username}}
+spring.datasource.password=${DB_PASSWORD:${hibernate.connection.password}}
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.open-in-view=false
+spring.thymeleaf.cache=false
+server.error.include-message=never
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.same-site=lax

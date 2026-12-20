@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tarif formu | MyRecipe</title>
+        <link rel="stylesheet" href="/css/app.css">
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a href="/recipes">← Tarifler</a>
+            <a href="/recipes/mine">Tariflerim</a>
+            <a href="/recipes/favorites">Favorilerim</a>
+        </header>
+
+        <main>
+            <h1 th:text="${editId == null ? 'Yeni tarif ekle' : 'Tarifi düzenle'}"></h1>
+            <p class="recipe-meta">Giriş yapan herkes bu tarifi görebilir.</p>
+
+            <form class="panel" method="post" action="/recipes/save" th:object="${form}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="hidden" name="id" th:if="${editId != null}" th:value="${editId}">
+
+                <ul class="error" th:if="${#fields.hasAnyErrors()}">
+                    <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+                </ul>
+
+                <label>
+                    Tarif adı
+                    <input th:field="*{title}" required maxlength="120">
+                </label>
+
+                <label>
+                    Kategori
+                    <select th:field="*{categoryId}" required>
+                        <option value="">Seçiniz</option>
+                        <option
+                            th:each="category : ${categories}"
+                            th:value="${category.id}"
+                            th:text="${category.name}"></option>
+                    </select>
+                </label>
+
+                <label>
+                    Mutfak (isteğe bağlı)
+                    <select th:field="*{cuisineId}">
+                        <option value="">Belirtilmedi</option>
+                        <option
+                            th:each="cuisine : ${cuisines}"
+                            th:value="${cuisine.id}"
+                            th:text="${cuisine.name}"></option>
+                    </select>
+                </label>
+
+                <label>
+                    Hazırlama süresi (dk)
+                    <input type="number" th:field="*{prepMinutes}" min="1" max="1440" required>
+                </label>
+
+                <label>
+                    Kaç kişilik?
+                    <input type="number" th:field="*{servings}" min="1" max="50" required>
+                </label>
+
+                <label>
+                    Malzemeler
+                    <textarea th:field="*{ingredients}" rows="5" maxlength="5000" required></textarea>
+                </label>
+
+                <label>
+                    Hazırlanışı
+                    <textarea th:field="*{instructions}" rows="5" maxlength="10000" required></textarea>
+                </label>
+
+                <div class="actions">
+                    <button type="submit">Tarifi kaydet</button>
+                    <a href="/recipes">Vazgeç</a>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>
